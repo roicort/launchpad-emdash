@@ -1,0 +1,6 @@
+---
+import TeamTemplate from '../../templates/Team.astro';
+// A new byline can be credited without an existing route-cache tag.
+if (Astro.cache?.enabled) Astro.cache.set(false);
+---
+<TeamTemplate />

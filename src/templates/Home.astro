@@ -1,0 +1,64 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import PostList from '../components/PostList.astro';
+import Numbers from '../components/Numbers.astro';
+import Values from '../components/Values.astro';
+import Sponsors from '../components/Sponsors.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { getSite } from '../utils/consts';
+import { getLanguage, ui } from '../i18n/ui';
+import { home as homeTranslations } from '../i18n/home';
+import { values as valuesTranslations } from '../i18n/values';
+import { useTranslations } from '../i18n/utils';
+const site = await getSite();
+const lang = getLanguage(Astro.currentLocale);
+const home = useTranslations(lang, homeTranslations, 'home');
+const values = useTranslations(lang, valuesTranslations, 'values');
+const t = useTranslations(lang, ui, 'ui');
+---
+
+<PageLayout
+	title={site.title}
+	description={home('description')}
+>
+	<Hero
+		eyebrow={home('eyebrow')}
+		title={home('title')}
+		description={home('description')}
+		actions={[
+			{ label: home('viewBlog'), href: '/blog' },
+			{ label: home('getQuote'), href: '/contact' },
+		]}
+	/>
+
+	<Sponsors
+	/>
+
+	<Numbers
+		eyebrow={home('results')}
+		title={home('resultsTitle')}
+		copy={home('resultsCopy')}
+		stats={home('stats')}
+	/>
+
+	<Values
+		eyebrow={values('eyebrow')}
+		title={values('title')}
+		copy={values('copy')}
+		values={values('items')}
+	/>
+
+	<PostList
+		heading="Blog"
+		limit={3}
+		viewAllHref="/blog"
+		viewAllLabel={t('viewPosts')}
+	/>
+		
+	<Testimonials
+		eyebrow={home('testimonials')}
+		title={home('testimonialsTitle')}
+	/>
+
+</PageLayout>

@@ -1,0 +1,26 @@
+---
+import type { PageBlocksHeroV1Block } from '../../../emdash-env';
+
+interface Props {
+	value: PageBlocksHeroV1Block;
+	index: number;
+	blockKey: string;
+}
+
+const { value } = Astro.props;
+---
+
+<section class="space-y-8">
+	<header class="max-w-3xl space-y-4">
+		{value.eyebrow && <p class="eyebrow m-0">{value.eyebrow}</p>}
+		<h1 class="text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl m-0">{value.heading}</h1>
+		<p class="text-lg leading-relaxed text-muted m-0">{value.intro}</p>
+	</header>
+
+	{(value.process || value.delivery) && (
+		<div class="grid gap-6 md:grid-cols-2">
+			{value.process && <p class="leading-relaxed text-muted m-0">{value.process}</p>}
+			{value.delivery && <p class="leading-relaxed text-muted m-0">{value.delivery}</p>}
+		</div>
+	)}
+</section>

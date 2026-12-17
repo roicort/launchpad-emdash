@@ -1,0 +1,14 @@
+---
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+import { getLanguage } from '../i18n/ui';
+import { formatSiteDate } from '../i18n/date';
+import { getSite } from '../utils/consts';
+const lang = getLanguage(Astro.currentLocale);
+const site = await getSite();
+---
+
+<time datetime={date.toISOString()}>{formatSiteDate(date, lang, site)}</time>

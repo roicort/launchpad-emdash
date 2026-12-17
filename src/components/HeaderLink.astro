@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & {
+	activeClass?: string;
+};
+
+const { href, class: className, activeClass = 'text-ink font-semibold', ...props } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const newhref = href ?? import.meta.env.BASE_URL;
+const isActive = href ? pathname === newhref || pathname === `${newhref}/` : false;
+
+---
+
+<a href={newhref} class:list={[className, isActive && activeClass]} {...props}>
+	<slot />
+</a>

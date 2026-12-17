@@ -1,0 +1,60 @@
+---
+import { Image, PortableText } from 'emdash/ui';
+import type { ContentEntry, InferCollectionData } from 'emdash';
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Prose from '../components/Prose.astro';
+import TaxonomyTerms from '../components/TaxonomyTerms.astro';
+import { getLanguage, ui } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import type { ContentTranslation } from '../i18n/content';
+
+interface Props {
+	project: ContentEntry<InferCollectionData<'projects'>>;
+	contentTranslations: ContentTranslation[];
+	fallbackLocale?: string;
+}
+
+const { project, contentTranslations, fallbackLocale } = Astro.props;
+const { title, description, featured_image: featuredImage, content } = project.data;
+const publicationDate = project.data.publication_date ?? project.data.publishedAt ?? project.data.createdAt;
+const updatedDate = project.data.updated_date ?? project.data.updatedAt;
+const t = useTranslations(getLanguage(Astro.currentLocale), ui, 'ui');
+const pubDate = publicationDate instanceof Date ? publicationDate : new Date(publicationDate);
+const modifiedDate = updatedDate
+	? updatedDate instanceof Date ? updatedDate : new Date(updatedDate)
+	: undefined;
+---
+
+<BaseLayout title={title} description={description} image={featuredImage?.src} contentTranslations={contentTranslations}>
+	<div class="flex-1 flex flex-col py-12 md:py-16 lg:py-20 space-y-16">
+	{fallbackLocale && <p class="text-sm text-muted">{t('fallbackContent')} {fallbackLocale.toUpperCase()}</p>}
+	<article {...project.edit} class="post-page max-w-4xl w-full mx-auto" lang={fallbackLocale}>
+		<header class="section-heading">
+			<p class="eyebrow">Project</p>
+			<h1 {...project.edit.title}>{title}</h1>
+			<p class="post-meta">
+				<span {...(project.data.publication_date ? project.edit.publication_date : undefined)}><FormattedDate date={pubDate} /></span>
+				{modifiedDate && (
+					<span {...(project.data.updated_date ? project.edit.updated_date : undefined)}>
+						&middot; Updated <FormattedDate date={modifiedDate} />
+					</span>
+				)}
+			</p>
+			<TaxonomyTerms terms={project.data.terms} />
+		</header>
+
+		{featuredImage?.src && (
+			<figure {...project.edit.featured_image} class="post-hero-image">
+				<Image image={featuredImage} alt={featuredImage.alt ?? title} />
+			</figure>
+		)}
+
+		<section {...project.edit.content} class="post-article">
+			<Prose>
+				<PortableText value={content} />
+			</Prose>
+		</section>
+	</article>
+	</div>
+</BaseLayout>

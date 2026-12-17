@@ -1,0 +1,551 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "es",
+  "meta": {
+    "name": "Sur Institute",
+    "description": "Content model for the Sur Institute Astro site"
+  },
+  "settings": {
+    "title": "Launchpad",
+    "tagline": "A modern Astro scaffolding for agencies and studios.",
+    "timezone": "America/Mexico_City",
+    "social": {
+      "github": "roicort"
+    }
+  },
+  "blockTypes": [
+    {
+      "slug": "hero",
+      "label": "Hero",
+      "description": "Page introduction with a heading and supporting copy",
+      "category": "Page",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "eyebrow", "label": "Eyebrow", "type": "string" },
+            { "slug": "heading", "label": "Heading", "type": "string", "required": true },
+            { "slug": "intro", "label": "Introduction", "type": "text", "required": true },
+            { "slug": "process", "label": "Process", "type": "text" },
+            { "slug": "delivery", "label": "Delivery", "type": "text" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "values_grid",
+      "label": "Values grid",
+      "description": "A heading and grid of value cards",
+      "category": "Page",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "eyebrow", "label": "Eyebrow", "type": "string" },
+            { "slug": "heading", "label": "Heading", "type": "string", "required": true },
+            { "slug": "description", "label": "Description", "type": "text" },
+            {
+              "slug": "items",
+              "label": "Values",
+              "type": "repeater",
+              "validation": {
+                "minItems": 1,
+                "maxItems": 8,
+                "subFields": [
+                  { "slug": "title", "label": "Title", "type": "string", "required": true },
+                  { "slug": "description", "label": "Description", "type": "text", "required": true }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cta",
+      "label": "Call to action",
+      "description": "A closing message with a link",
+      "category": "Page",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "heading", "label": "Heading", "type": "string", "required": true },
+            { "slug": "description", "label": "Description", "type": "text", "required": true },
+            { "slug": "button_label", "label": "Button label", "type": "string", "required": true },
+            { "slug": "button_url", "label": "Button URL", "type": "url", "required": true }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rich_text",
+      "label": "Rich text",
+      "description": "Rich text with formatting and embedded media",
+      "category": "Page",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "content", "label": "Content", "type": "portableText", "required": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "id": "menu-header-es",
+      "name": "header",
+      "label": "Header",
+      "locale": "es",
+      "items": [
+        { "id": "menu-header-blog-es", "type": "custom", "label": "Blog", "url": "/blog" },
+        { "id": "menu-header-team-es", "type": "custom", "label": "Equipo", "url": "/team" },
+        { "id": "menu-header-about-es", "type": "custom", "label": "Nosotros", "url": "/about" },
+        { "id": "menu-header-projects-es", "type": "custom", "label": "Proyectos", "url": "/projects" }
+      ]
+    },
+    {
+      "id": "menu-header-en",
+      "name": "header",
+      "label": "Header",
+      "locale": "en",
+      "translationOf": "menu-header-es",
+      "items": [
+        { "id": "menu-header-blog-en", "type": "custom", "label": "Blog", "url": "/en/blog", "translationOf": "menu-header-blog-es" },
+        { "id": "menu-header-team-en", "type": "custom", "label": "Team", "url": "/en/team", "translationOf": "menu-header-team-es" },
+        { "id": "menu-header-about-en", "type": "custom", "label": "About", "url": "/en/about", "translationOf": "menu-header-about-es" },
+        { "id": "menu-header-projects-en", "type": "custom", "label": "Projects", "url": "/en/projects", "translationOf": "menu-header-projects-es" }
+      ]
+    },
+    {
+      "id": "menu-header-pt",
+      "name": "header",
+      "label": "Header",
+      "locale": "pt",
+      "translationOf": "menu-header-es",
+      "items": [
+        { "id": "menu-header-blog-pt", "type": "custom", "label": "Blog", "url": "/pt/blog", "translationOf": "menu-header-blog-es" },
+        { "id": "menu-header-team-pt", "type": "custom", "label": "Equipe", "url": "/pt/team", "translationOf": "menu-header-team-es" },
+        { "id": "menu-header-about-pt", "type": "custom", "label": "Sobre", "url": "/pt/about", "translationOf": "menu-header-about-es" },
+        { "id": "menu-header-projects-pt", "type": "custom", "label": "Projetos", "url": "/pt/projects", "translationOf": "menu-header-projects-es" }
+      ]
+    }
+  ],
+  "bylines": [
+    {
+      "id": "byline-rodrigo",
+      "slug": "rodrigo",
+      "displayName": "Rodrigo Cortez",
+      "bio": "Desarrollador full-stack y redactor técnico."
+    },
+    {
+      "id": "byline-diego",
+      "slug": "diego",
+      "displayName": "Diego Álvarez",
+      "bio": "Sistemas de diseño, dirección de arte e interfaces con un propósito visual."
+    },
+    {
+      "id": "byline-sofia",
+      "slug": "sofia",
+      "displayName": "Sofía Herrera",
+      "bio": "Ingeniería full-stack enfocada en el rendimiento, la experiencia de desarrollo y las arquitecturas mantenibles."
+    }
+  ],
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/{slug}",
+      "supports": ["drafts", "revisions", "search"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "layout",
+          "label": "Layout",
+          "type": "select",
+          "defaultValue": "Default",
+          "options": {
+            "options": ["Default"],
+            "default": "Default",
+            "helpText": "Narrow content column, good for reading"
+          }
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "blocks",
+          "label": "Page blocks",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": ["hero", "rich_text", "values_grid", "cta"],
+            "maxItems": 20
+          }
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "Blog posts",
+      "labelSingular": "Blog post",
+      "urlPattern": "/blog/{slug}",
+      "supports": ["drafts", "revisions", "search"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Description",
+          "type": "text"
+        },
+        {
+          "slug": "publication_date",
+          "label": "Publication date",
+          "type": "datetime",
+          "indexed": true
+        },
+        {
+          "slug": "updated_date",
+          "label": "Updated date",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "label": "Projects",
+      "labelSingular": "Project",
+      "urlPattern": "/projects/{slug}",
+      "supports": ["drafts", "revisions", "search"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "publication_date",
+          "label": "Publication date",
+          "type": "datetime",
+          "indexed": true
+        },
+        {
+          "slug": "updated_date",
+          "label": "Updated date",
+          "type": "datetime"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "taxonomies": [
+    {
+      "id": "tax:category",
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": ["posts", "projects"],
+      "terms": [
+        {
+          "slug": "case-study",
+          "label": "Case study"
+        }
+      ]
+    },
+    {
+      "id": "tax:tag",
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": ["posts"],
+      "terms": [
+        {
+          "slug": "astro",
+          "label": "Astro"
+        },
+        {
+          "slug": "intro",
+          "label": "Intro"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "about-es",
+        "slug": "about",
+        "locale": "es",
+        "status": "published",
+        "data": {
+          "title": "Sobre el estudio",
+          "description": "Creamos productos, marcas y código para equipos con propósito.",
+          "layout": "Default",
+          "content": [],
+          "blocks": [
+            {
+              "_type": "hero",
+              "_version": 1,
+              "_key": "about-hero",
+              "eyebrow": "Sobre el estudio",
+              "heading": "Diseño e ingeniería para productos duraderos",
+              "intro": "Somos un estudio pequeño y experimentado que combina investigación, diseño e ingeniería para crear productos duraderos.",
+              "process": "Nos mantenemos cerca de quienes usan lo que creamos mediante entrevistas, notas asíncronas y medición de resultados. Documentamos las decisiones para que los equipos sepan por qué se entregó cada cosa.",
+              "delivery": "Al integrarnos con nuestros clientes, aportamos disciplina de trabajo: objetivos claros, etapas definidas y demostraciones que mantienen al equipo alineado. El objetivo: menos sorpresas y aprendizaje más rápido."
+            },
+            {
+              "_type": "values_grid",
+              "_version": 1,
+              "_key": "about-values",
+              "eyebrow": "Valores",
+              "heading": "Nuestra forma de trabajar",
+              "description": "Principios que mantenemos presentes para que cada proyecto se entregue con intención y cuidado.",
+              "items": [
+                { "title": "Claridad ante todo", "description": "Escribimos, diseñamos y programamos para que equipos y clientes nos entiendan rápidamente." },
+                { "title": "Prioridad a la entrega", "description": "Preferimos entregas pequeñas y validadas a proyectos largos que nunca llegan a sus usuarios." },
+                { "title": "Calidad con pragmatismo", "description": "La calidad importa cuando contribuye al resultado: el detalle al servicio del propósito." },
+                { "title": "Mentalidad de colaboración", "description": "Trabajamos como parte de tu equipo: con transparencia, capacidad de respuesta y fiabilidad." }
+              ]
+            },
+            {
+              "_type": "cta",
+              "_version": 1,
+              "_key": "about-cta",
+              "heading": "¿Tienes un proyecto en mente?",
+              "description": "Cuéntanos qué estás construyendo y exploremos cómo podemos ayudarte.",
+              "button_label": "Ver proyectos",
+              "button_url": "/projects"
+            }
+          ]
+        }
+      },
+      {
+        "id": "about-en",
+        "slug": "about",
+        "locale": "en",
+        "translationOf": "about-es",
+        "status": "published",
+        "data": {
+          "title": "About the studio",
+          "description": "We shape product, brand, and code for mission-driven teams.",
+          "layout": "Default",
+          "content": [],
+          "blocks": [
+            {
+              "_type": "hero",
+              "_version": 1,
+              "_key": "about-hero",
+              "eyebrow": "About the studio",
+              "heading": "Design and engineering for resilient products",
+              "intro": "We are a compact, senior studio blending research, design, and engineering to ship resilient products.",
+              "process": "We stay close to the people using what we build: quick interviews, async notes, and instrumented releases. Decisions stay traceable so teams know why something shipped, not just what shipped.",
+              "delivery": "When we embed with clients, we bring our own delivery discipline—strong briefs, scoped milestones, and demos that keep stakeholders aligned. The goal: fewer surprises, faster learning."
+            },
+            {
+              "_type": "values_grid",
+              "_version": 1,
+              "_key": "about-values",
+              "eyebrow": "Values",
+              "heading": "How we show up",
+              "description": "Principles we keep front-and-center so every project ships with the same intent and craft.",
+              "items": [
+                { "title": "Clarity over noise", "description": "We write, design, and code to be understood quickly by teams and customers." },
+                { "title": "Bias for shipping", "description": "We prefer small, validated releases over long bets that never reach users." },
+                { "title": "Craft with pragmatism", "description": "Quality matters most when it serves the outcome—polish meets purpose." },
+                { "title": "Partnership mindset", "description": "We behave like embedded teammates, not vendors: transparent, responsive, reliable." }
+              ]
+            },
+            {
+              "_type": "cta",
+              "_version": 1,
+              "_key": "about-cta",
+              "heading": "Have a project in mind?",
+              "description": "Tell us what you are building and let’s explore how we can help.",
+              "button_label": "View projects",
+              "button_url": "/en/projects"
+            }
+          ]
+        }
+      },
+      {
+        "id": "about-pt",
+        "slug": "about",
+        "locale": "pt",
+        "translationOf": "about-es",
+        "status": "published",
+        "data": {
+          "title": "Sobre o estúdio",
+          "description": "Criamos produtos, marcas e código para equipes movidas por um propósito.",
+          "layout": "Default",
+          "content": [],
+          "blocks": [
+            {
+              "_type": "hero",
+              "_version": 1,
+              "_key": "about-hero",
+              "eyebrow": "Sobre o estúdio",
+              "heading": "Design e engenharia para produtos duradouros",
+              "intro": "Somos um estúdio pequeno e experiente que combina pesquisa, design e engenharia para criar produtos duradouros.",
+              "process": "Mantemos proximidade com quem usa o que criamos por meio de entrevistas, notas assíncronas e lançamentos monitorados. Registramos as decisões para que as equipes saibam por que cada entrega foi feita.",
+              "delivery": "Ao trabalhar com nossos clientes, trazemos disciplina de entrega: briefs claros, etapas definidas e demonstrações que mantêm todos alinhados. O objetivo: menos surpresas e aprendizado mais rápido."
+            },
+            {
+              "_type": "values_grid",
+              "_version": 1,
+              "_key": "about-values",
+              "eyebrow": "Valores",
+              "heading": "Como trabalhamos",
+              "description": "Princípios que mantemos em primeiro plano para que cada projeto seja entregue com intenção e cuidado.",
+              "items": [
+                { "title": "Clareza acima do ruído", "description": "Escrevemos, projetamos e programamos para que equipes e clientes compreendam rapidamente." },
+                { "title": "Foco na entrega", "description": "Preferimos entregas pequenas e validadas a longos projetos que nunca chegam aos usuários." },
+                { "title": "Qualidade com pragmatismo", "description": "A qualidade importa quando contribui para o resultado: cuidado a serviço do propósito." },
+                { "title": "Mentalidade de parceria", "description": "Trabalhamos como parte da equipe, com transparência, prontidão e confiança." }
+              ]
+            },
+            {
+              "_type": "cta",
+              "_version": 1,
+              "_key": "about-cta",
+              "heading": "Tem um projeto em mente?",
+              "description": "Conte-nos o que você está criando e vamos descobrir como podemos ajudar.",
+              "button_label": "Ver projetos",
+              "button_url": "/pt/projects"
+            }
+          ]
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": "seed-first-post",
+        "slug": "first-post",
+        "status": "published",
+        "data": {
+          "title": "First post",
+          "excerpt": "Lorem ipsum dolor sit amet",
+          "publication_date": "2026-01-15T00:00:00.000Z",
+          "updated_date": "2026-01-15T00:00:00.000Z",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus."
+                }
+              ]
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "byline-rodrigo"
+          }
+        ],
+        "taxonomies": {
+          "tag": ["astro", "intro"]
+        }
+      }
+    ],
+    "projects": [
+      {
+        "id": "seed-first-project",
+        "slug": "first-project",
+        "status": "published",
+        "data": {
+          "title": "Interstellar Launch",
+          "description": "A project exploring seamless onboarding experiences for space-tech partners.",
+          "publication_date": "2026-01-10T00:00:00.000Z",
+          "updated_date": "2026-01-12T00:00:00.000Z",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse nec justo vitae sapien condimentum feugiat non quis justo."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": ["case-study"]
+        }
+      }
+    ]
+  }
+}

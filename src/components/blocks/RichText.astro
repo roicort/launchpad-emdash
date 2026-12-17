@@ -1,0 +1,17 @@
+---
+import type { PageBlocksRichTextV1Block } from '../../../emdash-env';
+import { PortableText } from 'emdash/ui';
+import Prose from '../Prose.astro';
+
+interface Props {
+	value: PageBlocksRichTextV1Block;
+	index: number;
+	blockKey: string;
+}
+
+const { value } = Astro.props;
+---
+
+<Prose>
+	<PortableText value={value.content} />
+</Prose>

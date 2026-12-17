@@ -1,0 +1,62 @@
+---
+import type { ContentEntry, InferCollectionData } from 'emdash';
+import { Image, PortableText } from 'emdash/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Prose from '../components/Prose.astro';
+import TaxonomyTerms from '../components/TaxonomyTerms.astro';
+import { getLanguage, ui } from '../i18n/ui';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/utils';
+import type { ContentTranslation } from '../i18n/content';
+
+interface Props {
+	post: ContentEntry<InferCollectionData<'posts'>, unknown>;
+	contentTranslations: ContentTranslation[];
+	fallbackLocale?: string;
+}
+
+const { post, contentTranslations, fallbackLocale } = Astro.props;
+const t = useTranslations(getLanguage(Astro.currentLocale), ui, 'ui');
+const bylines = post.data.bylines ?? [];
+
+const publicationDate = post.data.publication_date ?? post.data.publishedAt ?? post.data.createdAt;
+const published = publicationDate instanceof Date ? publicationDate : new Date(publicationDate);
+const updatedDate = post.data.updated_date ? new Date(post.data.updated_date) : undefined;
+---
+
+<BaseLayout title={post.data.title} description={post.data.excerpt} image={post.data.featured_image?.src} contentTranslations={contentTranslations}>
+	{fallbackLocale && <p class="pt-8 text-sm text-muted">{t('fallbackContent')} {fallbackLocale.toUpperCase()}</p>}
+	<article {...post.edit} class="post-page mx-auto w-full max-w-4xl py-12 md:py-16" lang={fallbackLocale}>
+		<header class="section-heading">
+			<p class="eyebrow">Journal</p>
+			<h1 {...post.edit.title}>{post.data.title}</h1>
+			<p class="post-meta">
+				<span {...(post.data.publication_date ? post.edit.publication_date : undefined)}><FormattedDate date={published} /></span>
+				{updatedDate && (
+					<span {...post.edit.updated_date}>
+						&middot; Updated <FormattedDate date={updatedDate} />
+					</span>
+				)}
+				{bylines.length > 0 && (
+					<span>&middot; By {bylines.map((credit, index) => (
+						<Fragment>{index > 0 && ', '}<a class="underline underline-offset-4" href={pageUrl(getLanguage(Astro.currentLocale), `authors/${encodeURIComponent(credit.byline.slug)}`)}>{credit.byline.displayName}</a>{credit.roleLabel && ` (${credit.roleLabel})`}</Fragment>
+					))}</span>
+				)}
+			</p>
+			<TaxonomyTerms terms={post.data.terms} />
+		</header>
+
+		{post.data.featured_image?.src && (
+			<figure {...post.edit.featured_image} class="post-hero-image">
+				<Image image={post.data.featured_image} alt={post.data.featured_image.alt ?? post.data.title} />
+			</figure>
+		)}
+
+		<section {...post.edit.content} class="post-article">
+			<Prose>
+				<PortableText value={post.data.content} />
+			</Prose>
+		</section>
+	</article>
+</BaseLayout>

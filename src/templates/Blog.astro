@@ -1,0 +1,71 @@
+---
+import Card from '../components/Card.astro';
+import TaxonomyFilters from '../components/TaxonomyFilters.astro';
+import TaxonomyTerms from '../components/TaxonomyTerms.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import { getSite } from '../utils/consts';
+import { getLanguage, ui } from '../i18n/ui';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/utils';
+import type { collectionPage } from '../i18n/collection-page';
+
+interface Props {
+	result: NonNullable<Awaited<ReturnType<typeof collectionPage<'posts'>>>>;
+}
+
+const site = await getSite();
+const lang = getLanguage(Astro.currentLocale);
+const t = useTranslations(lang, ui, 'ui');
+const { entries: posts, hasMore, page: currentPage, filters, selectedFilters } = Astro.props.result;
+
+const pageHref = (page: number) => {
+	const url = new URL(Astro.url);
+	if (page === 1) url.searchParams.delete('page');
+	else url.searchParams.set('page', String(page));
+	return `${url.pathname}${url.search}`;
+};
+---
+
+<PageLayout title={`${t('blog')} · ${site.title}`} description={t('blogDescription')}>
+	<section class="content-shell space-y-8 py-12">
+		<TaxonomyFilters filters={filters} selectedFilters={selectedFilters} />
+		{posts.length === 0 ? (
+			<p class="text-muted">{Object.keys(selectedFilters).length ? t('noFilterResults') : t('noPosts')}</p>
+		) : (
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+				{posts.map((post, index) => {
+					const slug = post.data.slug;
+					if (!slug) throw new Error(`Published post ${post.data.id} has no slug`);
+					return (
+						<div class={index === 0 && currentPage === 1 ? 'md:col-span-2' : undefined}>
+							<Card
+								edit={post.edit}
+								descriptionField="excerpt"
+								dateField={post.data.publication_date ? 'publication_date' : undefined}
+								title={post.data.title}
+								href={pageUrl(lang, `blog/${encodeURIComponent(slug)}`)}
+								description={post.data.excerpt}
+								date={post.data.publication_date ?? post.data.publishedAt ?? post.data.createdAt}
+								image={post.data.featured_image?.src}
+								imageAlt={post.data.featured_image?.alt ?? post.data.title}
+							>
+								<TaxonomyTerms terms={post.data.terms} />
+							</Card>
+						</div>
+					);
+				})}
+			</div>
+		)}
+		{(currentPage > 1 || hasMore) && (
+			<nav class="flex items-center justify-between pt-6" aria-label={t('blog')}>
+				{currentPage > 1 ? (
+					<a class="text-ink underline underline-offset-4" rel="prev" href={pageHref(currentPage - 1)}>{t('previous')}</a>
+				) : <span />}
+				<span class="text-sm text-muted" aria-current="page">{currentPage}</span>
+				{hasMore ? (
+					<a class="text-ink underline underline-offset-4" rel="next" href={pageHref(currentPage + 1)}>{t('next')}</a>
+				) : <span />}
+			</nav>
+		)}
+	</section>
+</PageLayout>

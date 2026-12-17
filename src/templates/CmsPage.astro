@@ -1,0 +1,59 @@
+---
+import type { ContentEntry, InferCollectionData } from 'emdash';
+import { Blocks, defineBlockComponents, PortableText } from 'emdash/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prose from '../components/Prose.astro';
+import Hero from '../components/blocks/Hero.astro';
+import RichText from '../components/blocks/RichText.astro';
+import ValuesGrid from '../components/blocks/ValuesGrid.astro';
+import CallToAction from '../components/blocks/CallToAction.astro';
+import { getLanguage, ui } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import type { ContentTranslation } from '../i18n/content';
+import type { PageBlocksBlock } from '../../emdash-env';
+
+interface Props {
+	page: ContentEntry<InferCollectionData<'pages'>>;
+	contentTranslations: ContentTranslation[];
+	fallbackLocale?: string;
+}
+
+const { page, contentTranslations, fallbackLocale } = Astro.props;
+const t = useTranslations(getLanguage(Astro.currentLocale), ui, 'ui');
+const layoutWidths: Record<string, string> = { Default: 'max-w-3xl' };
+const layout = page.data.layout ?? 'Default';
+const articleWidth = layoutWidths[layout];
+if (!articleWidth) throw new Error(`Unsupported page layout: ${layout}`);
+const blocks = page.data.blocks ?? [];
+const hasHero = blocks.some((block) => block._type === 'hero');
+const blockComponents = defineBlockComponents<PageBlocksBlock>({
+	hero: Hero,
+	rich_text: RichText,
+	values_grid: ValuesGrid,
+	cta: CallToAction,
+});
+---
+
+<BaseLayout title={page.data.title} description={page.data.description} contentTranslations={contentTranslations}>
+	<div class="flex-1 flex flex-col py-12 md:py-16 lg:py-20 space-y-16">
+		{fallbackLocale && <p class="text-sm text-muted">{t('fallbackContent')} {fallbackLocale.toUpperCase()}</p>}
+		<article {...page.edit} class:list={['post-page w-full mx-auto', articleWidth]} lang={fallbackLocale}>
+			{!hasHero && (
+				<header class="section-heading">
+					<h1 {...page.edit.title}>{page.data.title}</h1>
+				</header>
+			)}
+			{blocks.length > 0 ? (
+				<section {...page.edit.blocks} class="space-y-16">
+					<Blocks value={blocks} components={blockComponents} />
+				</section>
+			) : (
+				<section {...page.edit.content} class="post-article">
+					<Prose>
+						<PortableText value={page.data.content ?? []} />
+					</Prose>
+				</section>
+			)}
+		</article>
+	</div>
+</BaseLayout>

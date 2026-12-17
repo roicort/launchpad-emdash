@@ -1,0 +1,14 @@
+---
+import { decodeSlug } from 'emdash';
+import { getLanguage } from '../../i18n/ui';
+import { bylineProfile } from '../../i18n/bylines';
+import BylineAuthor from '../../templates/BylineAuthor.astro';
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite('/404');
+const locale = getLanguage(Astro.currentLocale);
+const byline = await bylineProfile(slug, locale);
+if (Astro.cache?.enabled) Astro.cache.set(false);
+if (!byline) return Astro.rewrite('/404');
+---
+<BylineAuthor profile={byline} />

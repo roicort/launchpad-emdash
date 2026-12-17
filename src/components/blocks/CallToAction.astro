@@ -1,0 +1,24 @@
+---
+import type { PageBlocksCtaV1Block } from '../../../emdash-env';
+
+interface Props {
+	value: PageBlocksCtaV1Block;
+	index: number;
+	blockKey: string;
+}
+
+const { value } = Astro.props;
+---
+
+<section class="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+	<div class="max-w-2xl space-y-2">
+		<h2 class="text-2xl font-semibold leading-tight tracking-tight text-ink m-0">{value.heading}</h2>
+		<p class="leading-relaxed text-muted m-0">{value.description}</p>
+	</div>
+	<a
+		href={value.button_url}
+		class="inline-flex w-fit shrink-0 items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-medium text-surface transition-opacity hover:opacity-80"
+	>
+		{value.button_label}
+	</a>
+</section>

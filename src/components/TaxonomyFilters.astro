@@ -1,0 +1,37 @@
+---
+import { getLanguage, ui } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import type { collectionPage } from '../i18n/collection-page';
+
+type CollectionPage = NonNullable<Awaited<ReturnType<typeof collectionPage>>>;
+interface Props {
+	filters: CollectionPage['filters'];
+	selectedFilters: CollectionPage['selectedFilters'];
+}
+
+const { filters, selectedFilters } = Astro.props;
+const availableFilters = filters.filter((filter) => filter.terms.length > 0);
+const t = useTranslations(getLanguage(Astro.currentLocale), ui, 'ui');
+---
+
+{availableFilters.length > 0 && (
+	<form method="get" action={Astro.url.pathname} class="flex flex-wrap items-end gap-4" aria-label={t('filterContent')}>
+		{availableFilters.map((filter) => (
+			<label class="flex min-w-44 flex-col gap-1 text-sm font-medium text-ink">
+				<span>{filter.label}</span>
+				<select name={`tax[${filter.name}]`} class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-3 py-2 text-ink">
+					<option value="" selected={!selectedFilters[filter.name]}>{t('allTerms')}</option>
+					{filter.terms.map((term) => (
+						<option value={term.slug} selected={selectedFilters[filter.name] === term.slug}>
+							{'— '.repeat(term.depth)}{term.label}
+						</option>
+					))}
+				</select>
+			</label>
+		))}
+		<button class="button primary" type="submit">{t('applyFilters')}</button>
+		{Object.keys(selectedFilters).length > 0 && (
+			<a class="button secondary" href={Astro.url.pathname}>{t('clearFilters')}</a>
+		)}
+	</form>
+)}

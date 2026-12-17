@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'emdash/ui';
+import { getLanguage, ui } from '../i18n/ui';
+import { pageUrl } from '../i18n/routes';
+import { useTranslations } from '../i18n/utils';
+import { formatSiteDate } from '../i18n/date';
+import { getSite } from '../utils/consts';
+import type { bylineProfile } from '../i18n/bylines';
+
+interface Props {
+	profile: NonNullable<Awaited<ReturnType<typeof bylineProfile>>>;
+}
+const { byline, posts, contentTranslations, fallbackLocale } = Astro.props.profile;
+const lang = getLanguage(Astro.currentLocale);
+const t = useTranslations(lang, ui, 'ui');
+const site = await getSite();
+const customFields = Object.entries(byline.customFields ?? {}).flatMap(([slug, value]) => {
+	if (value === null || (typeof value === 'string' && !value.trim())) return [];
+	const label = slug.replaceAll('_', ' ').replace(/^./, (letter) => letter.toLocaleUpperCase(lang));
+	return [{ label, value: typeof value === 'boolean' ? t(value ? 'yes' : 'no') : value }];
+});
+const fields = [
+	...(byline.websiteUrl ? [{ label: t('website'), value: byline.websiteUrl }] : []),
+	...customFields,
+].map((field) => {
+	const value = field.value.trim();
+	const url = URL.canParse(value) ? new URL(value) : undefined;
+	return { ...field, href: url && ['http:', 'https:'].includes(url.protocol) ? url.href : undefined };
+});
+const avatarUrl = byline.avatarStorageKey && Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey);
+---
+
+<BaseLayout title={byline.displayName} description={byline.bio ?? undefined} contentTranslations={contentTranslations}>
+	<section class="space-y-12 py-12 md:py-16">
+		{fallbackLocale && <p class="text-sm text-muted">{t('fallbackContent')} {fallbackLocale.toUpperCase()}</p>}
+		<header lang={fallbackLocale} class="mx-auto flex max-w-4xl flex-col gap-6 md:flex-row md:items-center">
+			{avatarUrl && (
+				<div class="h-32 w-32 shrink-0 overflow-hidden rounded-full border border-[color:var(--color-border)]">
+					<img src={avatarUrl} alt={byline.avatarAlt ?? byline.displayName} class="h-full w-full object-cover" />
+				</div>
+			)}
+			<div class="space-y-3">
+				<p class="eyebrow">{t('author')}</p>
+				<h1 class="text-4xl font-semibold text-ink">{byline.displayName}</h1>
+			</div>
+		</header>
+		<div class="mx-auto grid max-w-4xl gap-12 md:grid-cols-[minmax(0,2fr)_minmax(14rem,1fr)]">
+			<div lang={fallbackLocale} class="space-y-8">
+				{byline.bio && <section class="space-y-3"><h2 class="text-xl font-semibold text-ink">{t('about')}</h2><p class="whitespace-pre-line text-muted">{byline.bio}</p></section>}
+			</div>
+			{fields.length > 0 && (
+				<dl lang={fallbackLocale} class="space-y-4">
+					{fields.map((field) => (
+						<div>
+							<dt class="text-sm font-semibold text-ink">{field.label}</dt>
+							<dd class="whitespace-pre-line break-words text-muted">
+								{field.href ? <a class="underline underline-offset-4 hover:text-ink" href={field.href} target="_blank" rel="noopener noreferrer">{field.value}</a> : field.value}
+							</dd>
+						</div>
+					))}
+				</dl>
+			)}
+		</div>
+		<section class="mx-auto max-w-4xl space-y-6" aria-labelledby="recent-posts">
+			<header class="flex items-end justify-between gap-4 border-b border-[color:var(--color-border)] pb-3">
+				<h2 id="recent-posts" class="text-2xl font-semibold text-ink">{t('recentPosts')}</h2>
+				<span class="text-sm text-muted">{posts.length}</span>
+			</header>
+			{posts.length === 0 ? <p class="text-muted">{t('noPosts')}</p> : (
+				<ul class="space-y-4">{posts.map((post) => {
+					const slug = post.data.slug;
+					if (!slug) throw new Error(`Published post ${post.data.id} has no slug`);
+					const date = new Date(post.data.publication_date ?? post.data.publishedAt ?? post.data.createdAt);
+					return <li {...post.edit}>
+						<a class="group flex flex-col gap-4 rounded-[20px] border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-5 transition hover:-translate-y-[2px]" href={pageUrl(lang, `blog/${encodeURIComponent(slug)}`)}>
+							{post.data.featured_image?.src && <div {...post.edit.featured_image} class="h-44 overflow-hidden rounded-[14px]"><Image image={post.data.featured_image} alt={post.data.featured_image.alt ?? post.data.title} /></div>}
+							<div class="space-y-2">
+								{!Number.isNaN(date.getTime()) && <time {...(post.data.publication_date ? post.edit.publication_date : undefined)} class="text-xs uppercase tracking-[0.2em] text-muted" datetime={date.toISOString()}>{formatSiteDate(date, lang, site)}</time>}
+								<h3 {...post.edit.title} class="text-xl font-semibold text-ink group-hover:underline">{post.data.title}</h3>
+								{post.data.excerpt && <p {...post.edit.excerpt} class="text-muted">{post.data.excerpt}</p>}
+							</div>
+						</a>
+					</li>;
+				})}</ul>
+			)}
+		</section>
+	</section>
+</BaseLayout>

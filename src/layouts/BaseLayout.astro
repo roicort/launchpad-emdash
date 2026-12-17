@@ -1,0 +1,50 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getSite } from '../utils/consts';
+import { getSiteSettingsWithCacheHint } from 'emdash';
+import { getLanguage } from '../i18n/ui';
+import type { ContentTranslation } from '../i18n/content';
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: ImageMetadata | string;
+	contentTranslations?: ContentTranslation[];
+}
+
+const site = await getSite();
+if (Astro.cache?.enabled && (Astro.cache.options.tags?.length || Astro.cache.options.maxAge !== undefined)) {
+	const { cacheHint } = await getSiteSettingsWithCacheHint();
+	Astro.cache.set(cacheHint);
+}
+const { title = site.title, description = site.description, image, contentTranslations } = Astro.props;
+---
+
+<!doctype html>
+<html lang={getLanguage(Astro.currentLocale)}>
+    <head>
+        <BaseHead title={title} description={description} image={image} contentTranslations={contentTranslations} />
+    </head>
+    <body>
+        <Header contentTranslations={contentTranslations} />
+        <main class="content-shell">
+            <slot />
+        </main>
+        <Footer />
+    </body>
+</html>
+
+<style>
+    .content-shell {
+        padding-top: calc(var(--grid-cell) * 1);
+    }
+
+    @media (max-width: 720px) {
+        .content-shell {
+            padding-top: calc(var(--grid-cell) * 4);
+        }
+    }
+</style>

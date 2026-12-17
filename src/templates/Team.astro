@@ -1,0 +1,40 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Card from '../components/Card.astro';
+import { getLanguage, ui } from '../i18n/ui';
+import { pageUrl } from '../i18n/routes';
+import { team as teamTranslations } from '../i18n/team';
+import { teamBylines } from '../i18n/team-bylines';
+import { useTranslations } from '../i18n/utils';
+
+const lang = getLanguage(Astro.currentLocale);
+const team = await teamBylines(lang);
+const text = useTranslations(lang, teamTranslations, 'team');
+const t = useTranslations(lang, ui, 'ui');
+---
+
+<PageLayout
+	title={text('title')}
+	description={text('description')}
+>
+	<section class="content-shell py-12 space-y-8">
+		<header class="space-y-3 max-w-3xl">
+			<p class="text-xs uppercase tracking-[0.3em] text-subtle">{text('eyebrow')}</p>
+			<h1 class="text-3xl sm:text-4xl font-semibold leading-tight text-ink">{text('title')}</h1>
+			<p class="text-base text-muted">
+				{text('description')}
+			</p>
+		</header>
+		{team.length === 0 ? <p class="text-muted">{t('noTeamBylines')}</p> : <div class="grid gap-6 md:grid-cols-3">
+			{team.map((person) => (
+				<Card
+					title={person.displayName}
+					href={pageUrl(lang, `authors/${encodeURIComponent(person.slug)}`)}
+					description={person.bio ?? undefined}
+					image={person.avatarStorageKey ? Astro.locals.emdash?.getPublicMediaUrl?.(person.avatarStorageKey) : undefined}
+					imageAlt={person.avatarAlt ?? person.displayName}
+				/>
+			))}
+		</div>}
+	</section>
+</PageLayout>

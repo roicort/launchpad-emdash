@@ -1,0 +1,64 @@
+---
+import { getLanguage, languages, ui } from '../i18n/ui';
+import { pageUrl, translatedPage } from '../i18n/routes';
+import { useTranslations } from '../i18n/utils';
+import type { ContentTranslation } from '../i18n/content';
+
+interface Props {
+	contentTranslations?: ContentTranslation[];
+}
+
+const { contentTranslations } = Astro.props;
+const currentLanguage = getLanguage(Astro.currentLocale);
+const currentPage = translatedPage(Astro.url.pathname);
+const t = useTranslations(currentLanguage, ui, 'ui');
+---
+
+<details class="language-selector relative">
+	<summary class="header-button cursor-pointer list-none text-xs font-semibold" aria-label={`${t('language')}: ${currentLanguage.toUpperCase()}`}>
+		{currentLanguage.toUpperCase()}
+	</summary>
+	<nav aria-label={t('language')} class="absolute right-0 top-full z-40 mt-2 min-w-36 rounded-xl border border-border bg-surface p-1 shadow-lg">
+		{languages.map(({ code, label }) => {
+			const isCurrent = code === currentLanguage;
+			const contentTranslation = contentTranslations?.find((translation) => translation.locale === code);
+			if (contentTranslations && !contentTranslation) return null;
+			const showHome = currentPage === undefined && !isCurrent;
+			return (
+				<a
+					class="block rounded-lg px-3 py-2 text-sm hover:bg-[color-mix(in_oklab,var(--color-ink)_6%,transparent)]"
+					href={contentTranslation?.href ?? (currentPage === undefined && isCurrent ? Astro.url.pathname : pageUrl(code, currentPage))}
+					lang={code}
+					hreflang={code}
+					aria-label={showHome && !contentTranslation ? `${label} · ${t('home')}` : label}
+					aria-current={isCurrent ? 'page' : undefined}
+				>{label}</a>
+			);
+		})}
+	</nav>
+</details>
+
+<script>
+	const selectors = document.querySelectorAll<HTMLDetailsElement>('.language-selector');
+	document.addEventListener('click', (event) => {
+		const target = event.target;
+		if (!(target instanceof Node)) return;
+		selectors.forEach((selector) => {
+			if (!selector.contains(target)) selector.open = false;
+		});
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		selectors.forEach((selector) => {
+			if (!selector.open) return;
+			selector.open = false;
+			selector.querySelector('summary')?.focus();
+		});
+	});
+</script>
+
+<style>
+	summary::-webkit-details-marker {
+		display: none;
+	}
+</style>

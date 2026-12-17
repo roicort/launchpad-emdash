@@ -1,0 +1,21 @@
+---
+import { decodeSlug, getEmDashEntry } from 'emdash';
+import { getLanguage } from '../../../i18n/ui';
+import ProjectPost from '../../../layouts/ProjectPost.astro';
+import { contentTranslations } from '../../../i18n/content';
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite('/404');
+const locale = getLanguage(Astro.currentLocale);
+const { entry: project, error, cacheHint, fallbackLocale } = await getEmDashEntry('projects', slug, { locale });
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!project) return Astro.rewrite('/404');
+const translations = await contentTranslations('projects', project.data.id);
+if (Astro.cache?.enabled) Astro.cache.set({ tags: ['projects'] });
+---
+<ProjectPost
+	project={project}
+	contentTranslations={translations}
+	fallbackLocale={fallbackLocale}
+/>

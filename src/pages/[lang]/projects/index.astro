@@ -1,0 +1,10 @@
+---
+import Projects from '../../../templates/Projects.astro';
+import { collectionPage } from '../../../i18n/collection-page';
+import { getLanguage } from '../../../i18n/ui';
+const result = await collectionPage('projects', getLanguage(Astro.currentLocale), Astro.url.searchParams);
+// EmDash cannot invalidate a cached page for a taxonomy that does not exist yet.
+if (Astro.cache?.enabled) Astro.cache.set(false);
+if (!result || (result.page > 1 && result.entries.length === 0)) return Astro.rewrite('/404');
+---
+<Projects result={result} />

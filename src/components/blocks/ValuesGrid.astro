@@ -1,0 +1,19 @@
+---
+import type { PageBlocksValuesGridV1Block } from '../../../emdash-env';
+import Values from '../Values.astro';
+
+interface Props {
+	value: PageBlocksValuesGridV1Block;
+	index: number;
+	blockKey: string;
+}
+
+const { value } = Astro.props;
+---
+
+<Values
+	eyebrow={value.eyebrow ?? undefined}
+	title={value.heading}
+	copy={value.description ?? undefined}
+	values={value.items ?? []}
+/>

@@ -1,0 +1,14 @@
+---
+import { getEmDashEntry } from 'emdash';
+import CmsPage from '../templates/CmsPage.astro';
+import { contentTranslations } from '../i18n/content';
+import { getLanguage } from '../i18n/ui';
+
+const locale = getLanguage(Astro.currentLocale);
+const { entry: page, error, cacheHint, fallbackLocale } = await getEmDashEntry('pages', 'about', { locale });
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!page) return Astro.rewrite('/404');
+const translations = await contentTranslations('pages', page.data.id);
+---
+<CmsPage page={page} contentTranslations={translations} fallbackLocale={fallbackLocale} />
