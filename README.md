@@ -51,6 +51,7 @@ bun run preview
 - Posts: add `.md` or `.mdx` under `src/content/blog`. Schema validates `title`, `description`, `pubDate`, `updatedDate?`, `heroImage?`, `tags[]`.
 - Author profiles and post credits use EmDash bylines.
 - Social profiles are managed in EmDash Settings → Social. Supported profiles render in the footer; enter a handle or a full HTTP(S) URL. The former X and LinkedIn entries were placeholders, and the email entry had no address, so only GitHub (`roicort`) was migrated.
+- Footer resource links and site navigation are grouped under translated headings in one EmDash `footer` menu. The social links remain managed in EmDash Settings → Social.
 
 ### EmDash bylines
 

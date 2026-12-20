@@ -1,11 +1,22 @@
 ---
 import type { TaxonomyTerm } from 'emdash';
+import { getLanguage } from '../i18n/ui';
+import { pageUrl } from '../i18n/routes';
 
 interface Props {
 	terms?: Record<string, TaxonomyTerm[]>;
+	collection: 'posts' | 'projects';
 }
 
-const groups = Object.entries(Astro.props.terms ?? {}).filter(([, terms]) => terms.length > 0);
+const { terms, collection } = Astro.props;
+const lang = getLanguage(Astro.currentLocale);
+const listPath = collection === 'posts' ? 'blog' : 'projects';
+const groups = Object.entries(terms ?? {}).filter(([, terms]) => terms.length > 0);
+const termHref = (taxonomy: string, slug: string) => {
+	const url = new URL(pageUrl(lang, listPath), Astro.url);
+	url.searchParams.set(`tax[${taxonomy}]`, slug);
+	return `${url.pathname}${url.search}`;
+};
 ---
 
 {groups.length > 0 && (
@@ -13,7 +24,11 @@ const groups = Object.entries(Astro.props.terms ?? {}).filter(([, terms]) => ter
 		{groups.map(([name, terms]) => (
 			<ul class="flex flex-wrap gap-2" aria-label={name}>
 				{terms.map((term) => (
-					<li class="rounded-full border border-[color:var(--color-border)] px-3 py-1">{term.label}</li>
+					<li>
+						<a class="inline-flex rounded-full border border-[color:var(--color-border)] px-3 py-1 hover:text-ink" href={termHref(name, term.slug)}>
+							{term.label}
+						</a>
+					</li>
 				))}
 			</ul>
 		))}

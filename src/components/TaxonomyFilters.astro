@@ -12,26 +12,40 @@ interface Props {
 const { filters, selectedFilters } = Astro.props;
 const availableFilters = filters.filter((filter) => filter.terms.length > 0);
 const t = useTranslations(getLanguage(Astro.currentLocale), ui, 'ui');
+const chipClass = 'inline-flex items-center rounded-full border px-3 py-1 text-sm transition-colors';
+const filterHref = (name: string, slug?: string) => {
+	const url = new URL(Astro.url);
+	url.searchParams.delete('page');
+	const key = `tax[${name}]`;
+	if (slug) url.searchParams.set(key, slug);
+	else url.searchParams.delete(key);
+	return `${url.pathname}${url.search}`;
+};
 ---
 
 {availableFilters.length > 0 && (
-	<form method="get" action={Astro.url.pathname} class="flex flex-wrap items-end gap-4" aria-label={t('filterContent')}>
+	<div class="flex flex-wrap items-end gap-4" role="group" aria-label={t('filterContent')}>
 		{availableFilters.map((filter) => (
-			<label class="flex min-w-44 flex-col gap-1 text-sm font-medium text-ink">
-				<span>{filter.label}</span>
-				<select name={`tax[${filter.name}]`} class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] px-3 py-2 text-ink">
-					<option value="" selected={!selectedFilters[filter.name]}>{t('allTerms')}</option>
-					{filter.terms.map((term) => (
-						<option value={term.slug} selected={selectedFilters[filter.name] === term.slug}>
-							{'— '.repeat(term.depth)}{term.label}
-						</option>
-					))}
-				</select>
-			</label>
+			<fieldset class="flex flex-col gap-2">
+				<legend class="text-sm font-medium text-ink">{filter.label}</legend>
+				<div class="flex flex-wrap gap-2">
+					<a
+						class={`${chipClass} ${selectedFilters[filter.name] ? 'border-[color:var(--color-border)] text-muted hover:text-ink' : 'border-[color:var(--color-ink)] bg-[color:var(--color-ink)] text-[color:var(--color-surface)]'}`}
+						href={filterHref(filter.name)}
+						aria-current={!selectedFilters[filter.name] ? 'true' : undefined}
+					>{t('allTerms')}</a>
+					{filter.terms.map((term) => {
+						const selected = selectedFilters[filter.name] === term.slug;
+						return (
+							<a
+								class={`${chipClass} ${selected ? 'border-[color:var(--color-ink)] bg-[color:var(--color-ink)] text-[color:var(--color-surface)]' : 'border-[color:var(--color-border)] text-muted hover:border-[color:var(--color-ink)] hover:text-ink'}`}
+								href={filterHref(filter.name, selected ? undefined : term.slug)}
+								aria-current={selected ? 'true' : undefined}
+							>{'— '.repeat(term.depth)}{term.label}</a>
+						);
+					})}
+				</div>
+			</fieldset>
 		))}
-		<button class="button primary" type="submit">{t('applyFilters')}</button>
-		{Object.keys(selectedFilters).length > 0 && (
-			<a class="button secondary" href={Astro.url.pathname}>{t('clearFilters')}</a>
-		)}
-	</form>
+	</div>
 )}

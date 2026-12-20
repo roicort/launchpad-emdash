@@ -136,6 +136,129 @@
         { "id": "menu-header-about-pt", "type": "custom", "label": "Sobre", "url": "/pt/about", "translationOf": "menu-header-about-es" },
         { "id": "menu-header-projects-pt", "type": "custom", "label": "Projetos", "url": "/pt/projects", "translationOf": "menu-header-projects-es" }
       ]
+    },
+    {
+      "id": "menu-footer-es",
+      "name": "footer",
+      "label": "Footer",
+      "locale": "es",
+      "items": [
+        {
+          "id": "menu-footer-resources-es",
+          "type": "custom",
+          "label": "Recursos",
+          "url": "#",
+          "children": [
+            { "id": "menu-footer-resource-astro-es", "type": "custom", "label": "Documentación de Astro", "url": "https://astro.build", "target": "_blank" },
+            { "id": "menu-footer-resource-collections-es", "type": "custom", "label": "Colecciones de contenido", "url": "https://docs.astro.build/en/guides/content-collections/", "target": "_blank" },
+            { "id": "menu-footer-resource-tailwind-es", "type": "custom", "label": "Documentación de Tailwind", "url": "https://tailwindcss.com/docs", "target": "_blank" },
+            { "id": "menu-footer-resource-github-es", "type": "custom", "label": "Astro en GitHub", "url": "https://github.com/withastro/astro", "target": "_blank" }
+          ]
+        },
+        {
+          "id": "menu-footer-navigation-es",
+          "type": "custom",
+          "label": "Navegación",
+          "url": "#",
+          "children": [
+            { "id": "menu-footer-home-es", "type": "custom", "label": "Inicio", "url": "/" },
+            { "id": "menu-footer-blog-es", "type": "custom", "label": "Blog", "url": "/blog" },
+            { "id": "menu-footer-about-es", "type": "custom", "label": "Nosotros", "url": "/about" },
+            { "id": "menu-footer-rss-es", "type": "custom", "label": "RSS", "url": "/rss.xml" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-footer-en",
+      "name": "footer",
+      "label": "Footer",
+      "locale": "en",
+      "translationOf": "menu-footer-es",
+      "items": [
+        {
+          "id": "menu-footer-resources-en",
+          "type": "custom",
+          "label": "Resources",
+          "url": "#",
+          "translationOf": "menu-footer-resources-es",
+          "children": [
+            { "id": "menu-footer-resource-astro-en", "type": "custom", "label": "Astro Docs", "url": "https://astro.build", "target": "_blank", "translationOf": "menu-footer-resource-astro-es" },
+            { "id": "menu-footer-resource-collections-en", "type": "custom", "label": "Content collections", "url": "https://docs.astro.build/en/guides/content-collections/", "target": "_blank", "translationOf": "menu-footer-resource-collections-es" },
+            { "id": "menu-footer-resource-tailwind-en", "type": "custom", "label": "Tailwind docs", "url": "https://tailwindcss.com/docs", "target": "_blank", "translationOf": "menu-footer-resource-tailwind-es" },
+            { "id": "menu-footer-resource-github-en", "type": "custom", "label": "Astro GitHub", "url": "https://github.com/withastro/astro", "target": "_blank", "translationOf": "menu-footer-resource-github-es" }
+          ]
+        },
+        {
+          "id": "menu-footer-navigation-en",
+          "type": "custom",
+          "label": "Navigation",
+          "url": "#",
+          "translationOf": "menu-footer-navigation-es",
+          "children": [
+            { "id": "menu-footer-home-en", "type": "custom", "label": "Home", "url": "/en/", "translationOf": "menu-footer-home-es" },
+            { "id": "menu-footer-blog-en", "type": "custom", "label": "Blog", "url": "/en/blog", "translationOf": "menu-footer-blog-es" },
+            { "id": "menu-footer-about-en", "type": "custom", "label": "About", "url": "/en/about", "translationOf": "menu-footer-about-es" },
+            { "id": "menu-footer-rss-en", "type": "custom", "label": "RSS", "url": "/rss.xml", "translationOf": "menu-footer-rss-es" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-footer-pt",
+      "name": "footer",
+      "label": "Footer",
+      "locale": "pt",
+      "translationOf": "menu-footer-es",
+      "items": [
+        {
+          "id": "menu-footer-resources-pt",
+          "type": "custom",
+          "label": "Recursos",
+          "url": "#",
+          "translationOf": "menu-footer-resources-es",
+          "children": [
+            { "id": "menu-footer-resource-astro-pt", "type": "custom", "label": "Documentação do Astro", "url": "https://astro.build", "target": "_blank", "translationOf": "menu-footer-resource-astro-es" },
+            { "id": "menu-footer-resource-collections-pt", "type": "custom", "label": "Coleções de conteúdo", "url": "https://docs.astro.build/en/guides/content-collections/", "target": "_blank", "translationOf": "menu-footer-resource-collections-es" },
+            { "id": "menu-footer-resource-tailwind-pt", "type": "custom", "label": "Documentação do Tailwind", "url": "https://tailwindcss.com/docs", "target": "_blank", "translationOf": "menu-footer-resource-tailwind-es" },
+            { "id": "menu-footer-resource-github-pt", "type": "custom", "label": "Astro no GitHub", "url": "https://github.com/withastro/astro", "target": "_blank", "translationOf": "menu-footer-resource-github-es" }
+          ]
+        },
+        {
+          "id": "menu-footer-navigation-pt",
+          "type": "custom",
+          "label": "Navegação",
+          "url": "#",
+          "translationOf": "menu-footer-navigation-es",
+          "children": [
+            { "id": "menu-footer-home-pt", "type": "custom", "label": "Início", "url": "/pt/", "translationOf": "menu-footer-home-es" },
+            { "id": "menu-footer-blog-pt", "type": "custom", "label": "Blog", "url": "/pt/blog", "translationOf": "menu-footer-blog-es" },
+            { "id": "menu-footer-about-pt", "type": "custom", "label": "Sobre", "url": "/pt/about", "translationOf": "menu-footer-about-es" },
+            { "id": "menu-footer-rss-pt", "type": "custom", "label": "RSS", "url": "/rss.xml", "translationOf": "menu-footer-rss-es" }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "slug": "contact-cta-example",
+      "title": "CTA de contacto — ejemplo",
+      "description": "Sección reutilizable de ejemplo para insertar en páginas; no se muestra automáticamente.",
+      "keywords": ["contacto", "cta", "páginas"],
+      "source": "theme",
+      "content": [
+        {
+          "_type": "block",
+          "style": "h3",
+          "children": [{ "_type": "span", "text": "¿Tienes un proyecto en mente?" }]
+        },
+        {
+          "_type": "block",
+          "style": "normal",
+          "children": [{ "_type": "span", "text": "Cuéntanos qué estás construyendo y exploremos cómo podemos ayudarte." }]
+        }
+      ]
     }
   ],
   "bylines": [

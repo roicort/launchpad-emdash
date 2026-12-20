@@ -44,7 +44,7 @@ const updatedDate = post.data.updated_date ? new Date(post.data.updated_date) : 
 					))}</span>
 				)}
 			</p>
-			<TaxonomyTerms terms={post.data.terms} />
+			<TaxonomyTerms terms={post.data.terms} collection="posts" />
 		</header>
 
 		{post.data.featured_image?.src && (

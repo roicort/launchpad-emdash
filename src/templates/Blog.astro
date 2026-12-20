@@ -49,7 +49,7 @@ const pageHref = (page: number) => {
 								image={post.data.featured_image?.src}
 								imageAlt={post.data.featured_image?.alt ?? post.data.title}
 							>
-								<TaxonomyTerms terms={post.data.terms} />
+								<TaxonomyTerms terms={post.data.terms} collection="posts" />
 							</Card>
 						</div>
 					);

@@ -1,17 +1,18 @@
 ---
 import { getSite } from '../utils/consts';
+import { getMenuWithCacheHint } from 'emdash';
 
 const site = await getSite();
 import { Icon } from 'astro-icon/components'
 import Clock from './Clock.astro';
 import { getLanguage, ui } from '../i18n/ui';
-import { pageUrl } from '../i18n/routes';
-import { withBase } from '../utils/slugify';
 import { useTranslations } from '../i18n/utils';
 
 const today = new Date();
 const lang = getLanguage(Astro.currentLocale);
 const t = useTranslations(lang, ui, 'ui');
+const { data: footerMenu, cacheHint } = await getMenuWithCacheHint('footer', { locale: lang });
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const iconMap: Record<string, string> = {
   x: 'tabler:brand-x',
   twitter: 'tabler:brand-x',
@@ -60,15 +61,23 @@ const socials = Object.entries(site.social ?? {}).flatMap(([id, value]) => {
 <footer class="border-t border-[color:var(--color-border)] bg-[color:var(--color-surface)] py-8">
   <div class="content-shell">
     <div class="grid gap-10 border-b border-[color:var(--color-border)] pb-10 md:grid-cols-2">
-      <div class="space-y-6">
-        <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{t('resources')}</p>
-        <div class="grid gap-2 sm:grid-cols-2 text-sm text-ink">
-          <a class="transition-colors hover:text-ink" href="https://astro.build" target="_blank">Astro Docs</a>
-          <a class="transition-colors hover:text-ink" href="https://docs.astro.build/en/guides/content-collections/" target="_blank">{t('collections')}</a>
-          <a class="transition-colors hover:text-ink" href="https://tailwindcss.com/docs" target="_blank">Tailwind docs</a>
-          <a class="transition-colors hover:text-ink" href="https://github.com/withastro/astro" target="_blank">Astro GitHub</a>
-        </div>
-      </div>
+      <nav aria-label={t('navigation')} class="grid gap-8 sm:grid-cols-2">
+        {footerMenu?.items.map((section) => (
+          <section>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink m-0">{section.label}</h2>
+            <div class="mt-6 grid gap-2 text-sm text-ink">
+              {section.children.map((item) => (
+                <a
+                  class="transition-colors hover:text-ink"
+                  href={item.url}
+                  target={item.target}
+                  rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+                >{item.label}</a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </nav>
       <div class="grid gap-8">
         <div class="grid gap-3">
           <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{t('connect')}</p>
@@ -98,15 +107,6 @@ const socials = Object.entries(site.social ?? {}).flatMap(([id, value]) => {
                 </a>
               );
             })}
-          </div>
-        </div>
-        <div class="grid gap-3">
-          <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{t('navigation')}</p>
-          <div class="grid gap-2 sm:grid-cols-2 text-sm text-ink">
-            <a class="transition-colors hover:text-ink" href={pageUrl(lang)}>{t('home')}</a>
-            <a class="transition-colors hover:text-ink" href={pageUrl(lang, 'blog')}>{t('blog')}</a>
-            <a class="transition-colors hover:text-ink" href={pageUrl(lang, 'about')}>{t('about')}</a>
-            <a class="transition-colors hover:text-ink" href={withBase('/rss.xml')}>RSS</a>
           </div>
         </div>
       </div>

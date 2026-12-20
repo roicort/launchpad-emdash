@@ -1,8 +1,7 @@
 ---
 import Home from '../../templates/Home.astro';
 import { defaultLanguage, languages } from '../../i18n/ui';
-export function getStaticPaths() {
-	return languages.filter(({ code }) => code !== defaultLanguage).map(({ code }) => ({ params: { lang: code } }));
-}
+const lang = Astro.params.lang;
+if (!languages.some(({ code }) => code === lang && code !== defaultLanguage)) return Astro.rewrite('/404');
 ---
 <Home />
