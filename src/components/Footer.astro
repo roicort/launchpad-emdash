@@ -1,6 +1,7 @@
 ---
 import { getSite } from '../utils/consts';
 import { getMenuWithCacheHint } from 'emdash';
+import { WidgetArea } from 'emdash/ui';
 
 const site = await getSite();
 import { Icon } from 'astro-icon/components'
@@ -111,6 +112,7 @@ const socials = Object.entries(site.social ?? {}).flatMap(([id, value]) => {
         </div>
       </div>
     </div>
+    <WidgetArea name="footer" class="grid gap-6 py-8" />
     <div class="grid gap-6 pt-8 pb-4 md:flex md:items-center md:justify-between">
       <p class="text-sm text-ink m-0"> {site.title} &copy; <a href="https://github.com/roicort/launchpad" class="underline text-muted hover:text-ink">Astro Launchpad</a> {today.getFullYear()}. {t('rights')} </p>
       <div class="md:text-right space-y-2 md:space-y-1">

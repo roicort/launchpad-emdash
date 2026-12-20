@@ -261,6 +261,14 @@
       ]
     }
   ],
+  "widgetAreas": [
+    {
+      "name": "footer",
+      "label": "Footer",
+      "description": "Widget area displayed in the site footer",
+      "widgets": []
+    }
+  ],
   "bylines": [
     {
       "id": "byline-rodrigo",

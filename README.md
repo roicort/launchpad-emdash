@@ -83,6 +83,7 @@ heroImage: ../../assets/blog/ship.jpg
 - Navigation and hero actions in [src/pages/index.astro](src/pages/index.astro).
 - Colors, type, and utilities in `src/styles/global.css`.
 - The header navigation uses the translated `header` menu managed in EmDash; search and toggles remain in [src/components/Header.astro](src/components/Header.astro).
+- The footer renders the EmDash-managed `footer` widget area.
 - About and its `es`, `en`, and `pt` translations are managed in EmDash's Pages collection as `Hero`, `Rich text`, `Values grid`, and `Call to action` blocks; the `Default` layout keeps a narrow reading column.
 - Key components: base layout ([src/layouts/BaseLayout.astro](src/layouts/BaseLayout.astro)).
 
