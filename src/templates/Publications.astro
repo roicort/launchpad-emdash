@@ -1,0 +1,88 @@
+---
+import type { ContentEntry, InferCollectionData } from 'emdash';
+import { Image } from 'emdash/ui';
+import PageLayout from '../layouts/PageLayout.astro';
+import { getSite } from '../utils/consts';
+import { pageUrl } from '../i18n/routes';
+import { getLanguage } from '../i18n/ui';
+import { publications as publicationTranslations } from '../i18n/publications';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+	entries: ContentEntry<InferCollectionData<'publications'>>[];
+	nextCursor?: string;
+}
+
+const { entries, nextCursor } = Astro.props;
+const lang = getLanguage(Astro.currentLocale);
+const t = useTranslations(lang, publicationTranslations, 'publications');
+const site = await getSite();
+---
+
+<PageLayout title={`${t('title')} · ${site.title}`} description={t('description')}>
+	<section class="content-shell space-y-10 py-12">
+		<header class="max-w-3xl space-y-3">
+			<p class="text-sm uppercase tracking-[0.35em] text-muted">{t('title')}</p>
+			<h1 class="text-4xl font-semibold text-ink">{t('heading')}</h1>
+			<p class="text-muted">{t('description')}</p>
+		</header>
+
+		{entries.length === 0 ? (
+			<p class="text-muted">{t('empty')}</p>
+		) : (
+			<div class="grid gap-6 md:grid-cols-2">
+				{entries.map((publication) => {
+					const slug = publication.data.slug;
+					if (!slug) throw new Error(`Published publication ${publication.data.id} has no slug`);
+					const href = pageUrl(lang, `publications/${encodeURIComponent(slug)}`);
+					const image = publication.data.featured_image;
+
+					return (
+						<article
+							{...publication.edit}
+							class="group flex flex-col overflow-hidden rounded-[24px] border border-border bg-surface"
+						>
+							{image?.id && (
+								<a href={href} aria-label={publication.data.title} class="block aspect-[16/9] overflow-hidden">
+									<Image
+										image={image}
+										alt={image.alt ?? publication.data.title}
+										class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+									/>
+								</a>
+							)}
+							<div class="flex flex-1 flex-col gap-4 p-6">
+								<h2 {...publication.edit.title} class="m-0 text-2xl font-semibold text-ink">
+									<a class="text-current no-underline hover:underline" href={href}>{publication.data.title}</a>
+								</h2>
+								{publication.data.description && (
+									<p {...publication.edit.description} class="m-0 text-muted">{publication.data.description}</p>
+								)}
+								{publication.data.abstract && (
+									<p {...publication.edit.abstract} class="m-0 line-clamp-4 text-sm leading-relaxed text-muted">
+										{publication.data.abstract}
+									</p>
+								)}
+								<a href={href} class="mt-auto w-fit text-sm font-medium text-ink underline underline-offset-4">
+									{t('readMore')}
+								</a>
+							</div>
+						</article>
+					);
+				})}
+			</div>
+		)}
+
+		{nextCursor && (
+			<nav class="pt-4">
+				<a
+					class="text-ink underline underline-offset-4"
+					href={`${Astro.url.pathname}?cursor=${encodeURIComponent(nextCursor)}`}
+					rel="next"
+				>
+					{t('more')}
+				</a>
+			</nav>
+		)}
+	</section>
+</PageLayout>

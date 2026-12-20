@@ -108,7 +108,8 @@
         { "id": "menu-header-blog-es", "type": "custom", "label": "Blog", "url": "/blog" },
         { "id": "menu-header-team-es", "type": "custom", "label": "Equipo", "url": "/team" },
         { "id": "menu-header-about-es", "type": "custom", "label": "Nosotros", "url": "/about" },
-        { "id": "menu-header-projects-es", "type": "custom", "label": "Proyectos", "url": "/projects" }
+        { "id": "menu-header-projects-es", "type": "custom", "label": "Proyectos", "url": "/projects" },
+        { "id": "menu-header-publications-es", "type": "custom", "label": "Publicaciones", "url": "/publications" }
       ]
     },
     {
@@ -121,7 +122,8 @@
         { "id": "menu-header-blog-en", "type": "custom", "label": "Blog", "url": "/en/blog", "translationOf": "menu-header-blog-es" },
         { "id": "menu-header-team-en", "type": "custom", "label": "Team", "url": "/en/team", "translationOf": "menu-header-team-es" },
         { "id": "menu-header-about-en", "type": "custom", "label": "About", "url": "/en/about", "translationOf": "menu-header-about-es" },
-        { "id": "menu-header-projects-en", "type": "custom", "label": "Projects", "url": "/en/projects", "translationOf": "menu-header-projects-es" }
+        { "id": "menu-header-projects-en", "type": "custom", "label": "Projects", "url": "/en/projects", "translationOf": "menu-header-projects-es" },
+        { "id": "menu-header-publications-en", "type": "custom", "label": "Publications", "url": "/en/publications", "translationOf": "menu-header-publications-es" }
       ]
     },
     {
@@ -134,7 +136,8 @@
         { "id": "menu-header-blog-pt", "type": "custom", "label": "Blog", "url": "/pt/blog", "translationOf": "menu-header-blog-es" },
         { "id": "menu-header-team-pt", "type": "custom", "label": "Equipe", "url": "/pt/team", "translationOf": "menu-header-team-es" },
         { "id": "menu-header-about-pt", "type": "custom", "label": "Sobre", "url": "/pt/about", "translationOf": "menu-header-about-es" },
-        { "id": "menu-header-projects-pt", "type": "custom", "label": "Projetos", "url": "/pt/projects", "translationOf": "menu-header-projects-es" }
+        { "id": "menu-header-projects-pt", "type": "custom", "label": "Projetos", "url": "/pt/projects", "translationOf": "menu-header-projects-es" },
+        { "id": "menu-header-publications-pt", "type": "custom", "label": "Publicações", "url": "/pt/publications", "translationOf": "menu-header-publications-es" }
       ]
     },
     {
@@ -164,6 +167,7 @@
             { "id": "menu-footer-home-es", "type": "custom", "label": "Inicio", "url": "/" },
             { "id": "menu-footer-blog-es", "type": "custom", "label": "Blog", "url": "/blog" },
             { "id": "menu-footer-about-es", "type": "custom", "label": "Nosotros", "url": "/about" },
+            { "id": "menu-footer-publications-es", "type": "custom", "label": "Publicaciones", "url": "/publications" },
             { "id": "menu-footer-rss-es", "type": "custom", "label": "RSS", "url": "/rss.xml" }
           ]
         }
@@ -199,6 +203,7 @@
             { "id": "menu-footer-home-en", "type": "custom", "label": "Home", "url": "/en/", "translationOf": "menu-footer-home-es" },
             { "id": "menu-footer-blog-en", "type": "custom", "label": "Blog", "url": "/en/blog", "translationOf": "menu-footer-blog-es" },
             { "id": "menu-footer-about-en", "type": "custom", "label": "About", "url": "/en/about", "translationOf": "menu-footer-about-es" },
+            { "id": "menu-footer-publications-en", "type": "custom", "label": "Publications", "url": "/en/publications", "translationOf": "menu-footer-publications-es" },
             { "id": "menu-footer-rss-en", "type": "custom", "label": "RSS", "url": "/rss.xml", "translationOf": "menu-footer-rss-es" }
           ]
         }
@@ -234,6 +239,7 @@
             { "id": "menu-footer-home-pt", "type": "custom", "label": "Início", "url": "/pt/", "translationOf": "menu-footer-home-es" },
             { "id": "menu-footer-blog-pt", "type": "custom", "label": "Blog", "url": "/pt/blog", "translationOf": "menu-footer-blog-es" },
             { "id": "menu-footer-about-pt", "type": "custom", "label": "Sobre", "url": "/pt/about", "translationOf": "menu-footer-about-es" },
+            { "id": "menu-footer-publications-pt", "type": "custom", "label": "Publicações", "url": "/pt/publications", "translationOf": "menu-footer-publications-es" },
             { "id": "menu-footer-rss-pt", "type": "custom", "label": "RSS", "url": "/rss.xml", "translationOf": "menu-footer-rss-es" }
           ]
         }
@@ -307,8 +313,7 @@
         {
           "slug": "description",
           "label": "Description",
-          "type": "text",
-          "searchable": true
+          "type": "text"
         },
         {
           "slug": "layout",
@@ -422,6 +427,56 @@
           "slug": "updated_date",
           "label": "Updated date",
           "type": "datetime"
+        }
+      ]
+    },
+    {
+      "slug": "publications",
+      "label": "Publications",
+      "labelSingular": "Publication",
+      "description": "Downloadable publication files",
+      "urlPattern": "/publications/{slug}",
+      "routable": true,
+      "supports": ["drafts", "revisions", "search"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "file",
+          "label": "File",
+          "type": "file",
+          "required": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "abstract",
+          "label": "Abstract",
+          "type": "text"
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText"
+        },
+        {
+          "slug": "citation",
+          "label": "Citation",
+          "type": "text"
         }
       ]
     }

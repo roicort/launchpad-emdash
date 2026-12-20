@@ -1,0 +1,98 @@
+---
+import type { ContentEntry, InferCollectionData } from 'emdash';
+import { sanitizeHref } from 'emdash';
+import { Image, PortableText } from 'emdash/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prose from '../components/Prose.astro';
+import { getLanguage } from '../i18n/ui';
+import { publications as publicationTranslations } from '../i18n/publications';
+import { useTranslations } from '../i18n/utils';
+import { pageUrl } from '../i18n/routes';
+import type { ContentTranslation } from '../i18n/content';
+
+interface Props {
+	publication: ContentEntry<InferCollectionData<'publications'>>;
+	contentTranslations: ContentTranslation[];
+	fallbackLocale?: string;
+}
+
+const { publication, contentTranslations, fallbackLocale } = Astro.props;
+const lang = getLanguage(Astro.currentLocale);
+const t = useTranslations(lang, publicationTranslations, 'publications');
+const { title, description, abstract, featured_image: featuredImage, content, citation, file } = publication.data;
+
+const fileStorageKey = typeof file.meta?.storageKey === 'string' ? file.meta.storageKey : undefined;
+const rawFileUrl = fileStorageKey
+	? Astro.locals.emdash?.getPublicMediaUrl?.(fileStorageKey)
+	: file.provider === 'external'
+		? file.src
+		: file.url;
+if (!rawFileUrl) throw new Error(`Could not resolve file URL for publication "${title}"`);
+const fileUrl = sanitizeHref(rawFileUrl);
+if (fileUrl === '#') throw new Error(`Publication "${title}" has an unsafe file URL`);
+
+const imageStorageKey = typeof featuredImage?.meta?.storageKey === 'string'
+	? featuredImage.meta.storageKey
+	: undefined;
+const imageUrl = imageStorageKey
+	? Astro.locals.emdash?.getPublicMediaUrl?.(imageStorageKey)
+	: featuredImage?.src;
+---
+
+<BaseLayout
+	title={title}
+	description={description ?? abstract ?? undefined}
+	image={imageUrl}
+	contentTranslations={contentTranslations}
+>
+	<article {...publication.edit} class="post-page mx-auto w-full max-w-4xl py-12 md:py-16" lang={fallbackLocale}>
+		<header class="section-heading">
+			<p class="eyebrow">{t('title')}</p>
+			<h1 {...publication.edit.title}>{title}</h1>
+			{description && <p {...publication.edit.description} class="post-meta">{description}</p>}
+		</header>
+
+		{featuredImage?.id && (
+			<figure {...publication.edit.featured_image} class="post-hero-image">
+				<Image image={featuredImage} alt={featuredImage.alt ?? title} />
+			</figure>
+		)}
+
+		{abstract && (
+			<section {...publication.edit.abstract} class="mb-10 rounded-2xl border border-border bg-surface p-6">
+				<h2 class="mb-3 text-xl font-semibold text-ink">{t('abstract')}</h2>
+				<p class="m-0 leading-relaxed text-muted">{abstract}</p>
+			</section>
+		)}
+
+		{content?.length > 0 && (
+			<section {...publication.edit.content} class="post-article">
+				<Prose>
+					<PortableText value={content} />
+				</Prose>
+			</section>
+		)}
+
+		{citation && (
+			<section {...publication.edit.citation} class="mt-10 border-l-2 border-border pl-5">
+				<h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">{t('citation')}</h2>
+				<p class="m-0 text-sm leading-relaxed text-muted">{citation}</p>
+			</section>
+		)}
+
+		<div class="mt-10 flex flex-wrap items-center gap-4">
+			<a
+				href={fileUrl}
+				download={file.filename}
+				class="inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-medium text-surface transition-opacity hover:opacity-80"
+			>
+				{t('download')}
+			</a>
+			{file.filename && <span class="text-sm text-muted">{file.filename}</span>}
+		</div>
+
+		<a href={pageUrl(lang, 'publications')} class="mt-10 inline-block text-sm text-muted underline underline-offset-4">
+			{t('all')}
+		</a>
+	</article>
+</BaseLayout>

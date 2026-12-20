@@ -7,7 +7,7 @@ export interface ContentTranslation {
 	href: string;
 }
 
-export async function contentTranslations(collection: 'pages' | 'posts' | 'projects', id: string): Promise<ContentTranslation[]> {
+export async function contentTranslations(collection: 'pages' | 'posts' | 'projects' | 'publications', id: string): Promise<ContentTranslation[]> {
 	const { translations, error } = await getTranslations(collection, id);
 	if (error) throw error;
 	return translations
@@ -22,7 +22,7 @@ export async function contentTranslations(collection: 'pages' | 'posts' | 'proje
 				translation.locale,
 				collection === 'pages'
 					? encodeURIComponent(translation.slug)
-					: `${collection === 'posts' ? 'blog' : 'projects'}/${encodeURIComponent(translation.slug)}`,
+					: `${collection === 'posts' ? 'blog' : collection}/${encodeURIComponent(translation.slug)}`,
 			),
 		}));
 }

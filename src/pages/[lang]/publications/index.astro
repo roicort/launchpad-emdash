@@ -1,0 +1,13 @@
+---
+import Publications from '../../../templates/Publications.astro';
+import { publicationPage } from '../../../i18n/publication-page';
+import { getLanguage } from '../../../i18n/ui';
+
+const result = await publicationPage(
+	getLanguage(Astro.currentLocale),
+	Astro.url.searchParams.get('cursor') ?? undefined,
+);
+if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+---
+
+<Publications entries={result.entries} nextCursor={result.nextCursor} />

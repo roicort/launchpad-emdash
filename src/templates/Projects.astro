@@ -1,4 +1,5 @@
 ---
+import { Image } from 'emdash/ui';
 import PageLayout from '../layouts/PageLayout.astro';
 import TaxonomyFilters from '../components/TaxonomyFilters.astro';
 import TaxonomyTerms from '../components/TaxonomyTerms.astro';
@@ -71,10 +72,10 @@ const pageHref = (page: number) => {
 									</time>
 								</div>
 							</div>
-							{featuredImage?.src && (
+							{featuredImage?.id && (
 								<a href={pageUrl(lang, `projects/${encodeURIComponent(slug)}`)} class="mt-4 h-32 w-full md:mt-0 md:h-24 md:w-32">
 									<figure {...project.edit.featured_image} class="h-full w-full overflow-hidden rounded-[18px] border border-[color:var(--color-border)] bg-[color-mix(in_oklab,var(--color-surface)_80%,transparent)]">
-										<img src={featuredImage.src} alt={featuredImage.alt ?? project.data.title} class="h-full w-full object-cover" />
+										<Image image={featuredImage} alt={featuredImage.alt ?? project.data.title} class="h-full w-full object-cover" />
 									</figure>
 								</a>
 							)}

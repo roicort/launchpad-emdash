@@ -1,7 +1,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { defaultLanguage, languages, type Language } from './ui';
 
-const translatedPages = new Set(['', 'about', 'team', 'projects', 'blog']);
+const translatedPages = new Set(['', 'about', 'team', 'projects', 'blog', 'publications']);
 
 export function translatedPage(pathname: string): string | undefined {
 	const base = import.meta.env.BASE_URL.replace(/\/$/, '');

@@ -44,7 +44,7 @@ const modifiedDate = updatedDate
 			<TaxonomyTerms terms={project.data.terms} collection="projects" />
 		</header>
 
-		{featuredImage?.src && (
+		{featuredImage?.id && (
 			<figure {...project.edit.featured_image} class="post-hero-image">
 				<Image image={featuredImage} alt={featuredImage.alt ?? title} />
 			</figure>
