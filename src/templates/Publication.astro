@@ -4,6 +4,7 @@ import { sanitizeHref } from 'emdash';
 import { Image, PortableText } from 'emdash/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Prose from '../components/Prose.astro';
+import ContentAuthors from '../components/ContentAuthors.astro';
 import { getLanguage } from '../i18n/ui';
 import { publications as publicationTranslations } from '../i18n/publications';
 import { useTranslations } from '../i18n/utils';
@@ -94,5 +95,7 @@ const imageUrl = imageStorageKey
 		<a href={pageUrl(lang, 'publications')} class="mt-10 inline-block text-sm text-muted underline underline-offset-4">
 			{t('all')}
 		</a>
+
+		<ContentAuthors bylines={publication.data.bylines} />
 	</article>
 </BaseLayout>

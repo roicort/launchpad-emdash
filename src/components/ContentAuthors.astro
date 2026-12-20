@@ -1,0 +1,67 @@
+---
+import type { ContentBylineCredit } from 'emdash';
+import { getLanguage, ui } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { pageUrl } from '../i18n/routes';
+import { bylineFields } from '../utils/byline-fields';
+
+interface Props {
+	bylines?: ContentBylineCredit[] | null;
+}
+
+const credits = Astro.props.bylines ?? [];
+const lang = getLanguage(Astro.currentLocale);
+const t = useTranslations(lang, ui, 'ui');
+const authors = credits.map(({ byline, roleLabel }) => ({
+	byline,
+	roleLabel,
+	avatarUrl: byline.avatarStorageKey && Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey),
+	fields: bylineFields(byline, { website: t('website'), yes: t('yes'), no: t('no') }, lang),
+}));
+---
+
+{authors.length > 0 && (
+	<section class="mt-14 border-t border-border pt-8" aria-labelledby="content-authors-heading">
+		<h2 id="content-authors-heading" class="eyebrow mb-6">{t('aboutAuthors')}</h2>
+		<ul class="space-y-6">
+			{authors.map(({ byline, roleLabel, avatarUrl, fields }) => (
+				<li class="rounded-2xl border border-border bg-surface p-6">
+					<div class="flex flex-col gap-5 sm:flex-row">
+						{avatarUrl && (
+							<div class="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-border">
+								<img src={avatarUrl} alt={byline.avatarAlt ?? byline.displayName} class="h-full w-full object-cover" />
+							</div>
+						)}
+						<div class="min-w-0 flex-1 space-y-3">
+							<div>
+								<a
+									href={pageUrl(lang, `authors/${encodeURIComponent(byline.slug)}`)}
+									class="text-xl font-semibold text-ink underline underline-offset-4 hover:opacity-80"
+								>
+									{byline.displayName}
+								</a>
+								{byline.isGuest && <span class="ml-3 text-sm text-muted">{t('guestAuthor')}</span>}
+								{roleLabel && <p class="mt-1 text-sm text-muted">{roleLabel}</p>}
+							</div>
+							{byline.bio && <p class="whitespace-pre-line text-muted">{byline.bio}</p>}
+							{fields.length > 0 && (
+								<dl class="grid gap-3 sm:grid-cols-2">
+									{fields.map((field) => (
+										<div>
+											<dt class="text-sm font-semibold text-ink">{field.label}</dt>
+											<dd class="whitespace-pre-line break-words text-sm text-muted">
+												{field.href
+													? <a href={field.href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-ink">{field.value}</a>
+													: field.value}
+											</dd>
+										</div>
+									))}
+								</dl>
+							)}
+						</div>
+					</div>
+				</li>
+			))}
+		</ul>
+	</section>
+)}

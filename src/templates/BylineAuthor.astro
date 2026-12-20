@@ -6,6 +6,7 @@ import { pageUrl } from '../i18n/routes';
 import { useTranslations } from '../i18n/utils';
 import { formatSiteDate } from '../i18n/date';
 import { getSite } from '../utils/consts';
+import { bylineFields } from '../utils/byline-fields';
 import type { bylineProfile } from '../i18n/bylines';
 
 interface Props {
@@ -15,19 +16,7 @@ const { byline, posts, contentTranslations, fallbackLocale } = Astro.props.profi
 const lang = getLanguage(Astro.currentLocale);
 const t = useTranslations(lang, ui, 'ui');
 const site = await getSite();
-const customFields = Object.entries(byline.customFields ?? {}).flatMap(([slug, value]) => {
-	if (value === null || (typeof value === 'string' && !value.trim())) return [];
-	const label = slug.replaceAll('_', ' ').replace(/^./, (letter) => letter.toLocaleUpperCase(lang));
-	return [{ label, value: typeof value === 'boolean' ? t(value ? 'yes' : 'no') : value }];
-});
-const fields = [
-	...(byline.websiteUrl ? [{ label: t('website'), value: byline.websiteUrl }] : []),
-	...customFields,
-].map((field) => {
-	const value = field.value.trim();
-	const url = URL.canParse(value) ? new URL(value) : undefined;
-	return { ...field, href: url && ['http:', 'https:'].includes(url.protocol) ? url.href : undefined };
-});
+const fields = bylineFields(byline, { website: t('website'), yes: t('yes'), no: t('no') }, lang);
 const avatarUrl = byline.avatarStorageKey && Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey);
 ---
 
